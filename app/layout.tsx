@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { Plus_Jakarta_Sans, Inter, Literata } from "next/font/google";
 import "./globals.css";
 
+import { ConvexClientProvider } from "../providers/ConvexClientProvider";
+
 const plusJakartaSans = Plus_Jakarta_Sans({
   variable: "--font-sans",
   subsets: ["latin"],
@@ -126,7 +128,7 @@ export default function RootLayout({
         suppressHydrationWarning={true}
         className={`${plusJakartaSans.variable} ${inter.variable} ${literata.variable} antialiased`}
       >
-        {children}
+        <ConvexClientProvider>{children}</ConvexClientProvider>
       </body>
     </html>
   );

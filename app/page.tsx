@@ -1,4 +1,5 @@
 import { Button } from "@/components/ui/button";
+import Link from "next/link";
 
 export default function Home() {
   return (
@@ -19,14 +20,15 @@ export default function Home() {
           details. Copy, paste, post. It&apos;s that simple.
         </p>
         <div className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 mt-2">
-          <Button className="w-full sm:w-auto text-base px-6 py-5">
-            Get Started
+          <Button asChild className="w-full sm:w-auto text-base px-6 py-5">
+            <Link href="/signup">Get Started</Link>
           </Button>
           <Button
+            asChild
             variant="outline"
             className="w-full sm:w-auto text-base px-6 py-5"
           >
-            Sign in
+            <Link href="/login">Sign in</Link>
           </Button>
         </div>
       </div>
