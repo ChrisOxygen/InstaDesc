@@ -16,7 +16,7 @@ export default function Home() {
         </h2>
         <p className="text-sm sm:text-lg text-muted-foreground leading-relaxed">
           Create your perfect product description template once. Fill in the
-          details. Copy, paste, post. It's that simple.
+          details. Copy, paste, post. It&apos;s that simple.
         </p>
         <div className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 mt-2">
           <Button className="w-full sm:w-auto text-base px-6 py-5">
