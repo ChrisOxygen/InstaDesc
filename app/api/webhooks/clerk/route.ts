@@ -4,15 +4,19 @@ import { headers } from "next/headers";
 import { WebhookEvent } from "@clerk/nextjs/server";
 import { api } from "@/convex/_generated/api";
 import { ConvexHttpClient } from "convex/browser";
+import { console } from "inspector";
 
 const convex = new ConvexHttpClient(process.env.NEXT_PUBLIC_CONVEX_URL!);
 
 export async function POST(req: Request) {
+  console.log("📬 Received Clerk webhook");
   const WEBHOOK_SECRET = process.env.CLERK_WEBHOOK_SECRET;
 
   if (!WEBHOOK_SECRET) {
     throw new Error("Missing CLERK_WEBHOOK_SECRET");
   }
+
+  console.log("🔐 Verifying webhook signature...");
 
   const headerPayload = await headers();
   const svix_id = headerPayload.get("svix-id");
@@ -23,8 +27,12 @@ export async function POST(req: Request) {
     return new Response("Missing headers", { status: 400 });
   }
 
+  console.log("✅ Headers present, proceeding with verification");
+
   const payload = await req.json();
   const body = JSON.stringify(payload);
+
+  console.log("📦 Payload received:", payload);
 
   const wh = new Webhook(WEBHOOK_SECRET);
   let evt: WebhookEvent;
