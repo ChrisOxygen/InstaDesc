@@ -108,12 +108,13 @@ function SignUpPage() {
       });
 
       setVerifying(true);
-    } catch (err: any) {
+    } catch (err: unknown) {
+      const error = err as Error;
       userDetailsForm.setError("root", {
         type: "server",
-        message: err?.errors?.[0]?.longMessage || "Something went wrong",
+        message: error?.message || "Something went wrong",
       });
-      toast.error(err?.errors?.[0]?.longMessage || "Something went wrong");
+      toast.error(error?.message || "Something went wrong");
       console.error("Signup error:", err);
     } finally {
       setIsLoading(false);
@@ -135,11 +136,12 @@ function SignUpPage() {
         await setActive({ session: completeSignUp.createdSessionId });
         router.push("/dashboard");
       }
-    } catch (err: any) {
+    } catch (err: unknown) {
+      const error = err as Error;
       emailVerificationForm.setError("root", {
-        message: err?.errors?.[0]?.longMessage || "Invalid code",
+        message: error?.message || "Invalid code",
       });
-      toast.error(err?.errors?.[0]?.longMessage || "Invalid code");
+      toast.error(error?.message || "Invalid code");
       console.error("Verification error:", err);
     } finally {
       setIsLoading(false);
