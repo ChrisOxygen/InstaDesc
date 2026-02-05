@@ -99,15 +99,7 @@ export const metadata: Metadata = {
   // Manifest for PWA (if you want to make it installable)
   manifest: "/manifest.json",
 
-  // Theme color for browser UI
-  themeColor: "#000000", // Change to your brand color
-
   // Viewport (usually included by default in Next.js)
-  viewport: {
-    width: "device-width",
-    initialScale: 1,
-    maximumScale: 1,
-  },
 
   // Verification tags (add these when you set up services)
   // verification: {
